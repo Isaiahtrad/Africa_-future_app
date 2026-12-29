@@ -1,4 +1,6 @@
- <!DOCTYPE html>
+
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,3 +14,352 @@
   margin: 0;
   padding: 0;
 }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7f3;
+  color: #17251c;
+}
+
+header {
+  background: #064b2b;
+  color: white;
+  padding: 22px 16px;
+  border-bottom: 4px solid #d6ad42;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #e6bd4b;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+header h1 {
+  font-size: 21px;
+  color: #e6bd4b;
+}
+
+header p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 18px 14px 90px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #075b31, #032d1b);
+  color: white;
+  border-radius: 18px;
+  padding: 25px 20px;
+  margin-bottom: 22px;
+}
+
+.welcome h2 {
+  color: #e6bd4b;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.section-title {
+  margin: 22px 0 13px;
+  font-size: 19px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.feature {
+  background: white;
+  padding: 17px 5px;
+  text-align: center;
+  border-radius: 13px;
+  border: 1px solid #e2e9e1;
+  cursor: pointer;
+}
+
+.feature span {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.feature strong {
+  font-size: 12px;
+}
+
+.feature:active {
+  background: #e7f4e9;
+}
+
+.chat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  margin-bottom: 9px;
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  background: #0b713d;
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.chat p {
+  font-size: 12px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.action {
+  background: #08743b;
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #064b2b;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px;
+  border-top: 3px solid #d6ad42;
+}
+
+footer button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+footer span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+footer button.active {
+  color: #f1cb5b;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+#notice {
+  margin-top: 14px;
+  color: #08743b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@media(max-width:360px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🌍</div>
+    <div>
+      <h1>AFRICA FUTURE APP</h1>
+      <p>Connecting Africa. Connecting the World.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="panel active">
+
+  <div class="welcome">
+    <h2>Welcome to Africa Future!</h2>
+    <p>
+      One world. One community.
+      Connect with people across countries,
+      cultures and continents.
+    </p>
+  </div>
+
+  <h3 class="section-title">Communication</h3>
+
+  <div class="grid">
+    <div class="feature" onclick="showPanel('chats')">
+      <span>💬</span><strong>Messages</strong>
+    </div>
+    <div class="feature" onclick="demo('Voice calls')">
+      <span>📞</span><strong>Voice Calls</strong>
+    </div>
+    <div class="feature" onclick="demo('Video calls')">
+      <span>📹</span><strong>Video Calls</strong>
+    </div>
+    <div class="feature" onclick="showPanel('groups')">
+      <span>👥</span><strong>Groups</strong>
+    </div>
+    <div class="feature" onclick="showPanel('channels')">
+      <span>📢</span><strong>Channels</strong>
+    </div>
+    <div class="feature" onclick="demo('File sharing')">
+      <span>📁</span><strong>Files</strong>
+    </div>
+  </div>
+
+  <h3 class="section-title">Recent conversations</h3>
+
+  <div class="chat">
+    <div class="avatar">G</div>
+    <div>
+      <strong>Global Friends</strong>
+      <p>Welcome to our global community!</p>
+    </div>
+  </div>
+
+  <div class="chat">
+    <div class="avatar">T</div>
+    <div>
+      <strong>Tech Innovators</strong>
+      <p>Building a better future together.</p>
+    </div>
+  </div>
+
+</section>
+
+<section id="chats" class="panel">
+  <h2 class="section-title">Messages</h2>
+  <p>Welcome to your messaging space.</p>
+  <div class="chat">
+    <div class="avatar">G</div>
+    <div><strong>Global Friends</strong><p>Sample conversation</p></div>
+  </div>
+  <button class="action" onclick="demo('New message')">+ New message</button>
+</section>
+
+<section id="groups" class="panel">
+  <h2 class="section-title">Communities</h2>
+  <div class="chat">
+    <div class="avatar">A</div>
+    <div><strong>African Community</strong><p>Connect and share ideas.</p></div>
+  </div>
+  <button class="action" onclick="demo('Create group')">Create a group</button>
+</section>
+
+<section id="channels" class="panel">
+  <h2 class="section-title">Channels</h2>
+  <div class="chat">
+    <div class="avatar">🌍</div>
+    <div><strong>World Updates</strong><p>Discover news and information.</p></div>
+  </div>
+  <button class="action" onclick="demo('Create channel')">Create channel</button>
+</section>
+
+<section id="profile" class="panel">
+  <h2 class="section-title">Your Profile</h2>
+  <div class="chat">
+    <div class="avatar">U</div>
+    <div><strong>New User</strong><p>Welcome to Africa Future App.</p></div>
+  </div>
+  <button class="action" onclick="demo('Profile settings')">Profile settings</button>
+</section>
+
+<p id="notice"></p>
+
+</main>
+
+<footer>
+  <button class="active" onclick="showPanel('home',this)">
+    <span>🏠</span>Home
+  </button>
+  <button onclick="showPanel('chats',this)">
+    <span>💬</span>Chats
+  </button>
+  <button onclick="showPanel('groups',this)">
+    <span>👥</span>Groups
+  </button>
+  <button onclick="showPanel('channels',this)">
+    <span>📢</span>Channels
+  </button>
+  <button onclick="showPanel('profile',this)">
+    <span>👤</span>Profile
+  </button>
+</footer>
+
+<script>
+function showPanel(id, button) {
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('footer button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) button.classList.add('active');
+  else {
+    const buttons = document.querySelectorAll('footer button');
+    buttons.forEach(btn => {
+      if (btn.textContent.toLowerCase().includes(id)) {
+        btn.classList.add('active');
+      }
+    });
+  }
+
+  document.getElementById('notice').textContent = '';
+}
+
+function demo(feature) {
+  document.getElementById('notice').textContent =
+    feature + ' will be connected in a future development stage.';
+}
+</script>
+
+</body>
+</html>
