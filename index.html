@@ -361,5 +361,88 @@ function demo(feature) {
 }
 </script>
 
+<!-- AFRICA FUTURE APP: USER AUTHENTICATION -->
+
+<div id="afa-auth" style="max-width:400px;margin:25px auto;padding:20px;background:#10251b;color:white;border-radius:15px;font-family:Arial,sans-serif;">
+  <h2 style="color:#d6ad45;">Africa Future App</h2>
+  <h3>Welcome</h3>
+
+  <input id="afa-email" type="email" placeholder="Your email address"
+    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <input id="afa-password" type="password" placeholder="Password (at least 6 characters)"
+    style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <button id="afa-signup" style="padding:12px;width:100%;margin:6px 0;">
+    Create account
+  </button>
+
+  <button id="afa-login" style="padding:12px;width:100%;margin:6px 0;">
+    Log in
+  </button>
+
+  <button id="afa-logout" style="padding:12px;width:100%;margin:6px 0;display:none;">
+    Log out
+  </button>
+
+  <p id="afa-message">Create an account or log in.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const email = document.getElementById("afa-email");
+const password = document.getElementById("afa-password");
+const message = document.getElementById("afa-message");
+const logoutButton = document.getElementById("afa-logout");
+
+document.getElementById("afa-signup").onclick = async () => {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email.value.trim(),
+    password: password.value,
+    options: {
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Registration started. Check your email for confirmation.";
+};
+
+document.getElementById("afa-login").onclick = async () => {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email.value.trim(),
+    password: password.value
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Welcome! You are logged in.";
+
+  if (data.user) logoutButton.style.display = "block";
+};
+
+logoutButton.onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  message.textContent = error ? error.message : "You have logged out.";
+  logoutButton.style.display = "none";
+};
+
+supabaseClient.auth.getSession().then(({ data }) => {
+  if (data.session) {
+    message.textContent = "You are already logged in.";
+    logoutButton.style.display = "block";
+  }
+});
+</script>
+
 </body>
 </html>
